@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>HsynStudio | Mobil Oyun, Uygulama & Yazılım Projeleri</title>
   <meta name="description" content="Hüseyin Yener'in geliştirdiği mobil uygulamalar, çevrimdışı oyunlar ve açık kaynak yazılım projeleri." />
 
@@ -36,7 +36,7 @@
       --glow: rgba(99, 102, 241, 0.28);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --card-bg: rgba(17, 19, 31, 0.76);
+      --card-bg: rgba(17, 19, 31, 0.84);
       --border: rgba(255, 255, 255, 0.1);
     }
 
@@ -45,6 +45,7 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -143,21 +144,24 @@
       top: 0;
       left: 0;
       right: 0;
-      z-index: 50;
-      padding: 18px 32px;
+      z-index: 60;
+      padding: 16px 32px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(to bottom, rgba(9, 9, 16, 0.88), transparent);
-      backdrop-filter: blur(8px);
+      background: rgba(9, 9, 16, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .logo {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       letter-spacing: -0.5px;
       color: #fff;
       text-decoration: none;
+      flex-shrink: 0;
     }
 
     .logo span {
@@ -177,6 +181,7 @@
       font-size: 0.9rem;
       font-weight: 500;
       transition: color 0.2s;
+      white-space: nowrap;
     }
 
     nav a:hover {
@@ -199,9 +204,21 @@
       position: sticky;
       top: 0;
       height: 100vh;
+      height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .phone-scaler {
+      width: 280px;
+      height: 560px;
+      position: relative;
+    }
+
+    .phone-scale-inner {
+      width: 280px;
+      height: 560px;
       perspective: 1200px;
     }
 
@@ -241,7 +258,7 @@
       justify-content: space-between;
       opacity: 0;
       transform: scale(0.95);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease;
       pointer-events: none;
     }
 
@@ -330,6 +347,7 @@
 
     .story-step {
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       padding: 80px 0;
@@ -338,25 +356,26 @@
     .step-card {
       background: var(--card-bg);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 28px;
       padding: 36px;
       width: 100%;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
-      transform: translateY(20px);
-      opacity: 0.45;
-      transition: transform 0.5s ease, opacity 0.5s ease, border-color 0.5s ease;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      transform: translateY(16px);
+      opacity: 0.5;
+      transition: transform 0.45s ease, opacity 0.45s ease, border-color 0.45s ease;
     }
 
     .story-step.in-view .step-card {
       transform: translateY(0);
       opacity: 1;
-      border-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.24);
     }
 
     .step-tag {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -364,23 +383,23 @@
       background: rgba(255, 255, 255, 0.06);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       transition: color 0.5s ease;
     }
 
     .step-card h1,
     .step-card h2 {
-      font-size: clamp(1.8rem, 3vw, 2.45rem);
+      font-size: clamp(1.55rem, 3vw, 2.45rem);
       font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 14px;
+      line-height: 1.22;
+      margin-bottom: 12px;
     }
 
     .step-card p {
       color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.65;
-      margin-bottom: 22px;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
     }
 
     .feature-list {
@@ -388,14 +407,14 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
     }
 
     .feature-list li {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 10px;
       color: #e2e8f0;
     }
@@ -405,7 +424,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .repo-item {
@@ -429,7 +448,7 @@
     }
 
     .repo-title {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #f8fafc;
       display: flex;
@@ -439,7 +458,7 @@
     }
 
     .repo-desc {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       line-height: 1.45;
       display: -webkit-box;
@@ -460,17 +479,18 @@
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn {
       text-decoration: none;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 14px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       transition: transform 0.2s ease, background 0.2s ease;
     }
@@ -493,15 +513,17 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 32px 24px;
+      padding: 28px 20px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 22px;
-      background: rgba(9, 9, 16, 0.8);
+      gap: 18px;
+      background: rgba(9, 9, 16, 0.9);
+      position: relative;
+      z-index: 30;
     }
 
     footer a {
@@ -513,22 +535,118 @@
       color: #fff;
     }
 
+    /* =====================================================
+       4. MOBİL & TABLET ÖZEL OPTİMİZASYONU
+       ===================================================== */
     @media (max-width: 860px) {
-      .showcase-wrapper {
-        grid-template-columns: 1fr;
+      header {
+        padding: 12px 16px;
+        gap: 10px;
       }
-      .sticky-device-column {
+
+      .logo {
+        font-size: 1.05rem;
+      }
+
+      nav {
+        gap: 12px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      nav::-webkit-scrollbar {
         display: none;
       }
-      .ambient-orb, .geo-ring {
+
+      nav a {
+        font-size: 0.78rem;
+      }
+
+      .ambient-orb {
+        top: 230px;
+        left: 50%;
+        width: 340px;
+        height: 340px;
+        filter: blur(28px);
+      }
+
+      .geo-ring {
+        top: 230px;
         left: 50%;
       }
-      .story-step {
-        min-height: 75vh;
-        padding: 40px 0;
+
+      .ring-1 {
+        width: 240px;
+        height: 240px;
+        margin-left: -120px;
+        margin-top: -120px;
       }
+
+      .ring-2 {
+        width: 330px;
+        height: 330px;
+        margin-left: -165px;
+        margin-top: -165px;
+      }
+
+      .ring-3 {
+        width: 420px;
+        height: 420px;
+        margin-left: -210px;
+        margin-top: -210px;
+      }
+
+      .showcase-wrapper {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0 16px;
+      }
+
+      /* Telefonu üstte sabit sahne olarak tut */
+      .sticky-device-column {
+        position: sticky;
+        top: 48px;
+        height: 340px;
+        z-index: 20;
+        pointer-events: none;
+      }
+
+      .phone-scaler {
+        width: 156px;
+        height: 312px;
+        pointer-events: auto;
+      }
+
+      .phone-scale-inner {
+        transform: scale(0.557);
+        transform-origin: top left;
+      }
+
+      .story-column {
+        position: relative;
+        z-index: 25;
+        padding-bottom: 40px;
+      }
+
+      .story-step {
+        min-height: 62dvh;
+        padding: 16px 0 36px;
+        scroll-margin-top: 385px;
+      }
+
+      .step-card {
+        padding: 24px 20px;
+        border-radius: 22px;
+        background: rgba(15, 17, 28, 0.92);
+      }
+
       .repo-grid {
         grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .btn-row .btn {
+        flex: 1 1 auto;
       }
     }
   </style>
@@ -548,80 +666,84 @@
     <a href="#intro" class="logo">Hsyn<span>Studio</span></a>
     <nav>
       <a href="#momio">Momio</a>
-      <a href="#skincare">Bakım Rehberi</a>
-      <a href="#github">GitHub Projeleri</a>
+      <a href="#skincare">Bakım</a>
+      <a href="#github">GitHub</a>
       <a href="support.html">İletişim</a>
     </nav>
   </header>
 
   <main class="showcase-wrapper">
 
-    <!-- SOL SÜTUN: SCROLL İLE DÖNEN VE EKRAN DEĞİŞTİREN 3D TELEFON -->
+    <!-- SOL / ÜST SÜTUN: SCROLL İLE DÖNEN VE EKRAN DEĞİŞTİREN 3D TELEFON -->
     <div class="sticky-device-column">
-      <div class="phone-frame" id="phoneFrame">
-        <div class="phone-notch"></div>
+      <div class="phone-scaler">
+        <div class="phone-scale-inner">
+          <div class="phone-frame" id="phoneFrame">
+            <div class="phone-notch"></div>
 
-        <!-- Ekran 0: Stüdyo Giriş -->
-        <div class="phone-screen active" data-screen="0" style="background: linear-gradient(160deg, #1e1b4b, #090910);">
-          <div class="mock-ui-header">
-            <div class="mock-icon">🚀</div>
-            <h3>HsynStudio</h3>
-            <p style="font-size:0.78rem; color:#a5b4fc; margin-top:4px;">Mobil Uygulamalar & Açık Kaynak</p>
-          </div>
-          <div class="mock-pills">
-            <div class="mock-pill"><span>🕵️ Momio</span><span>Mobil Oyun</span></div>
-            <div class="mock-pill"><span>✨ Cilt & Saç Rehberi</span><span>AI App</span></div>
-            <div class="mock-pill"><span>💻 GitHub Portföy</span><span>@Hsyn-yener</span></div>
-          </div>
-          <a href="#momio" class="mock-cta">Aşağı Kaydır ↓</a>
-        </div>
+            <!-- Ekran 0: Stüdyo Giriş -->
+            <div class="phone-screen active" data-screen="0" style="background: linear-gradient(160deg, #1e1b4b, #090910);">
+              <div class="mock-ui-header">
+                <div class="mock-icon">🚀</div>
+                <h3>HsynStudio</h3>
+                <p style="font-size:0.78rem; color:#a5b4fc; margin-top:4px;">Mobil Uygulamalar & Açık Kaynak</p>
+              </div>
+              <div class="mock-pills">
+                <div class="mock-pill"><span>🕵️ Momio</span><span>Mobil Oyun</span></div>
+                <div class="mock-pill"><span>✨ Cilt & Saç Rehberi</span><span>AI App</span></div>
+                <div class="mock-pill"><span>💻 GitHub Portföy</span><span>@Hsyn-yener</span></div>
+              </div>
+              <a href="#momio" class="mock-cta">Aşağı Kaydır ↓</a>
+            </div>
 
-        <!-- Ekran 1: Momio -->
-        <div class="phone-screen" data-screen="1" style="background: linear-gradient(160deg, #2e1065, #0f0720);">
-          <img class="real-shot" src="screens/momio.png" alt="Momio" onerror="this.remove()" />
-          <div class="mock-ui-header">
-            <div class="mock-icon">🕵️</div>
-            <h3>Momio</h3>
-            <p style="font-size:0.78rem; color:#d8b4fe; margin-top:4px;">Çevrimdışı Dedektif & Zeka Oyunu</p>
-          </div>
-          <div class="mock-pills">
-            <div class="mock-pill"><span>🧠 Think Modu</span><span>1-10 Dk</span></div>
-            <div class="mock-pill"><span>🔍 Vaka Çözümü</span><span>Offline</span></div>
-            <div class="mock-pill"><span>⚡ Relax & Compete</span><span>80+ Oyun</span></div>
-          </div>
-          <div class="mock-cta">Vakayı İncele</div>
-        </div>
+            <!-- Ekran 1: Momio -->
+            <div class="phone-screen" data-screen="1" style="background: linear-gradient(160deg, #2e1065, #0f0720);">
+              <img class="real-shot" src="screens/momio.png" alt="Momio" onerror="this.remove()" />
+              <div class="mock-ui-header">
+                <div class="mock-icon">🕵️</div>
+                <h3>Momio</h3>
+                <p style="font-size:0.78rem; color:#d8b4fe; margin-top:4px;">Çevrimdışı Dedektif & Zeka Oyunu</p>
+              </div>
+              <div class="mock-pills">
+                <div class="mock-pill"><span>🧠 Think Modu</span><span>1-10 Dk</span></div>
+                <div class="mock-pill"><span>🔍 Vaka Çözümü</span><span>Offline</span></div>
+                <div class="mock-pill"><span>⚡ Relax & Compete</span><span>80+ Oyun</span></div>
+              </div>
+              <div class="mock-cta">Vakayı İncele</div>
+            </div>
 
-        <!-- Ekran 2: Cilt & Saç Rehberi -->
-        <div class="phone-screen" data-screen="2" style="background: linear-gradient(160deg, #064e3b, #041f1a);">
-          <img class="real-shot" src="screens/skincare.png" alt="Cilt ve Saç Rehberi" onerror="this.remove()" />
-          <div class="mock-ui-header">
-            <div class="mock-icon">✨</div>
-            <h3>Cilt & Saç Rehberi</h3>
-            <p style="font-size:0.78rem; color:#6ee7b7; margin-top:4px;">Kişisel Bakım & Barkod Asistanı</p>
-          </div>
-          <div class="mock-pills">
-            <div class="mock-pill"><span>📷 Barkod Tarama</span><span>Anında Analiz</span></div>
-            <div class="mock-pill"><span>🌞 Sabah / Akşam</span><span>Rutin Takibi</span></div>
-            <div class="mock-pill"><span>🤖 AI Danışman</span><span>TR / EU / US</span></div>
-          </div>
-          <div class="mock-cta">Rutini Başlat</div>
-        </div>
+            <!-- Ekran 2: Cilt & Saç Rehberi -->
+            <div class="phone-screen" data-screen="2" style="background: linear-gradient(160deg, #064e3b, #041f1a);">
+              <img class="real-shot" src="screens/skincare.png" alt="Cilt ve Saç Rehberi" onerror="this.remove()" />
+              <div class="mock-ui-header">
+                <div class="mock-icon">✨</div>
+                <h3>Cilt & Saç Rehberi</h3>
+                <p style="font-size:0.78rem; color:#6ee7b7; margin-top:4px;">Kişisel Bakım & Barkod Asistanı</p>
+              </div>
+              <div class="mock-pills">
+                <div class="mock-pill"><span>📷 Barkod Tarama</span><span>Anında Analiz</span></div>
+                <div class="mock-pill"><span>🌞 Sabah / Akşam</span><span>Rutin Takibi</span></div>
+                <div class="mock-pill"><span>🤖 AI Danışman</span><span>TR / EU / US</span></div>
+              </div>
+              <div class="mock-cta">Rutini Başlat</div>
+            </div>
 
-        <!-- Ekran 3: GitHub Canlı Repo Vitrini -->
-        <div class="phone-screen" data-screen="3" style="background: linear-gradient(160deg, #0d1117, #06090f);">
-          <div class="mock-ui-header">
-            <div class="mock-icon" style="background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35);">🐙</div>
-            <h3>@Hsyn-yener</h3>
-            <p id="phoneRepoStatus" style="font-size:0.76rem; color:#38bdf8; margin-top:4px;">GitHub Açık Kaynak Depoları</p>
+            <!-- Ekran 3: GitHub Canlı Repo Vitrini -->
+            <div class="phone-screen" data-screen="3" style="background: linear-gradient(160deg, #0d1117, #06090f);">
+              <div class="mock-ui-header">
+                <div class="mock-icon" style="background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35);">🐙</div>
+                <h3>@Hsyn-yener</h3>
+                <p id="phoneRepoStatus" style="font-size:0.76rem; color:#38bdf8; margin-top:4px;">GitHub Açık Kaynak Depoları</p>
+              </div>
+              <div class="mock-pills" id="phoneRepoList"></div>
+              <a href="https://github.com/Hsyn-yener?tab=repositories" target="_blank" class="mock-cta">GitHub'da Aç ↗</a>
+            </div>
           </div>
-          <div class="mock-pills" id="phoneRepoList"></div>
-          <a href="https://github.com/Hsyn-yener?tab=repositories" target="_blank" class="mock-cta">GitHub'da Aç ↗</a>
         </div>
       </div>
     </div>
 
-    <!-- SAĞ SÜTUN: KAYDIRDIKÇA DEĞİŞEN PROJE BÖLÜMLERİ -->
+    <!-- SAĞ / ALT SÜTUN: KAYDIRDIKÇA DEĞİŞEN PROJE BÖLÜMLERİ -->
     <div class="story-column">
 
       <!-- DURAK 0: GİRİŞ -->
@@ -743,16 +865,16 @@
 
     function animateOnScroll() {
       currentScroll = window.scrollY;
-      smoothScroll += (currentScroll - smoothScroll) * 0.1;
+      smoothScroll += (currentScroll - smoothScroll) * 0.12;
 
       ring1.style.transform = `rotate(${smoothScroll * 0.08}deg)`;
       ring2.style.transform = `rotate(${-smoothScroll * 0.05}deg)`;
       ring3.style.transform = `rotate(${smoothScroll * 0.03}deg)`;
 
       const wave = Math.sin(smoothScroll * 0.004);
-      const tiltY = wave * 16;
+      const tiltY = wave * 15;
       const tiltX = Math.cos(smoothScroll * 0.003) * 6;
-      const tiltZ = wave * -3;
+      const tiltZ = wave * -2.5;
 
       phoneFrame.style.transform = `rotateY(${tiltY}deg) rotateX(${tiltX}deg) rotateZ(${tiltZ}deg)`;
 
@@ -760,6 +882,7 @@
     }
     requestAnimationFrame(animateOnScroll);
 
+    const isMobile = window.innerWidth <= 860;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -779,7 +902,10 @@
           }
         });
       },
-      { threshold: 0.55 }
+      {
+        rootMargin: isMobile ? "-38% 0px -22% 0px" : "-20% 0px -20% 0px",
+        threshold: isMobile ? 0.15 : 0.45
+      }
     );
 
     steps.forEach((step) => observer.observe(step));
