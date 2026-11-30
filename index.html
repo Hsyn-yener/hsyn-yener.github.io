@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HsynStudio | Mobil Oyun & Uygulama Stüdyosu</title>
+  <style>
+    :root {
+      --bg-color: #090910;
+      --accent: #6366f1;
+      --accent-2: #a855f7;
+      --glow: rgba(99, 102, 241, 0.28);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --card-bg: rgba(17, 19, 31, 0.72);
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background-color 0.7s ease;
+    }
+
+    /* =====================================================
+       1. SABİT ARKA PLAN SAHNESİ (SCROLL İLE DÖNER)
+       ===================================================== */
+    .fixed-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      width: 65vw;
+      height: 65vw;
+      max-width: 780px;
+      max-height: 780px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+      top: 50%;
+      left: 30%;
+      transform: translate(-50%, -50%);
+      transition: background 0.7s ease;
+      filter: blur(40px);
+    }
+
+    /* Scroll ile dönen geometrik halkalar */
+    .geo-ring {
+      position: absolute;
+      top: 50%;
+      left: 30%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .ring-1 {
+      width: 440px;
+      height: 440px;
+      margin-left: -220px;
+      margin-top: -220px;
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .ring-2 {
+      width: 640px;
+      height: 640px;
+      margin-left: -320px;
+      margin-top: -320px;
+      border-top: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent-2);
+      transition: border-color 0.6s ease;
+    }
+
+    .ring-3 {
+      width: 860px;
+      height: 860px;
+      margin-left: -430px;
+      margin-top: -430px;
+      border-style: dotted;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Halkaların üzerindeki küçük gezegen noktaları */
+    .ring-dot {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      margin-left: -6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 16px var(--accent);
+      transition: background 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    /* =====================================================
+       2. ÜST MENÜ
+       ===================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(9, 9, 16, 0.85), transparent);
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+      transition: color 0.6s ease;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    /* =====================================================
+       3. ANA SAHNE DÜZENİ (SOLDA DÖNEN TELEFON, SAĞDA AKIŞ)
+       ===================================================== */
+    .showcase-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    /* Sol Taraftaki Sabit (Sticky) 3D Telefon Alanı */
+    .sticky-device-column {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .phone-frame {
+      width: 280px;
+      height: 560px;
+      border-radius: 42px;
+      background: #0f111a;
+      border: 6px solid #26293a;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.75),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Telefon üst çentiği */
+    .phone-notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 22px;
+      background: #07080d;
+      border-radius: 999px;
+      z-index: 20;
+    }
+
+    /* Telefon içindeki ekranlar */
+    .phone-screen {
+      position: absolute;
+      inset: 0;
+      padding: 48px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+    }
+
+    .phone-screen.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .phone-screen img.real-shot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 5;
+    }
+
+    /* Gerçek ekran görüntüsü eklenene kadar görünecek şık arayüz önizlemeleri */
+    .mock-ui-header {
+      text-align: center;
+    }
+
+    .mock-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .mock-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mock-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mock-cta {
+      background: #fff;
+      color: #090910;
+      text-align: center;
+      padding: 12px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Sağ Taraftaki Kaydırılabilir Hikaye Durakları */
+    .story-column {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-step {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px;
+      width: 100%;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+      transform: translateY(20px);
+      opacity: 0.45;
+      transition: transform 0.5s ease, opacity 0.5s ease, border-color 0.5s ease;
+    }
+
+    .story-step.in-view .step-card {
+      transform: translateY(0);
+      opacity: 1;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      transition: color 0.5s ease;
+    }
+
+    .step-card h1,
+    .step-card h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .feature-list li {
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      color: #e2e8f0;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 25px var(--glow);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Alt Bilgi */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 22px;
+      background: rgba(9, 9, 16, 0.8);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    /* Mobil Uyum */
+    @media (max-width: 860px) {
+      .showcase-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .sticky-device-column {
+        display: none;
+      }
+      .ambient-orb, .geo-ring {
+        left: 50%;
+      }
+      .story-step {
+        min-height: 75vh;
+        padding: 40px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ARKA PLANDA SCROLL İLE DÖNEN GEOMETRİK SAHNE -->
+  <div class="fixed-bg">
+    <div class="ambient-orb"></div>
+    <div class="geo-ring ring-1" id="ring1"><div class="ring-dot"></div></div>
+    <div class="geo-ring ring-2" id="ring2"><div class="ring-dot"></div></div>
+    <div class="geo-ring ring-3" id="ring3"><div class="ring-dot"></div></div>
+  </div>
+
+  <!-- ÜST MENÜ -->
+  <header>
+    <a href="#intro" class="logo">Hsyn<span>Studio</span></a>
+    <nav>
+      <a href="#momio">Momio</a>
+      <a href="#skincare">Bakım Rehberi</a>
+      <a href="#quiz57">Quiz57</a>
+      <a href="support.html">İletişim</a>
+    </nav>
+  </header>
+
+  <main class="showcase-wrapper">
+
+    <!-- SOL SÜTUN: SCROLL İLE DÖNEN VE EKRAN DEĞİŞTİREN 3D TELEFON -->
+    <div class="sticky-device-column">
+      <div class="phone-frame" id="phoneFrame">
+        <div class="phone-notch"></div>
+
+        <!-- Ekran 0: Stüdyo Giriş -->
+        <div class="phone-screen active" data-screen="0" style="background: linear-gradient(160deg, #1e1b4b, #090910);">
+          <div class="mock-ui-header">
+            <div class="mock-icon">🚀</div>
+            <h3>HsynStudio</h3>
+            <p style="font-size:0.78rem; color:#a5b4fc; margin-top:4px;">Mobil Oyun & Akıllı Uygulamalar</p>
+          </div>
+          <div class="mock-pills">
+            <div class="mock-pill"><span>🕵️ Momio</span><span>Oyun</span></div>
+            <div class="mock-pill"><span>✨ Cilt & Saç Rehberi</span><span>AI</span></div>
+            <div class="mock-pill"><span>🏟️ Quiz57</span><span>Spor</span></div>
+          </div>
+          <div class="mock-cta">Aşağı Kaydır ↓</div>
+        </div>
+
+        <!-- Ekran 1: Momio -->
+        <div class="phone-screen" data-screen="1" style="background: linear-gradient(160deg, #2e1065, #0f0720);">
+          <!-- Gerçek ekran görüntüsü atarsan (screens/momio.png) otomatik bunu gösterir -->
+          <img class="real-shot" src="screens/momio.png" alt="Momio" onerror="this.remove()" />
+          <div class="mock-ui-header">
+            <div class="mock-icon">🕵️</div>
+            <h3>Momio</h3>
+            <p style="font-size:0.78rem; color:#d8b4fe; margin-top:4px;">Çevrimdışı Dedektif & Zeka Oyunu</p>
+          </div>
+          <div class="mock-pills">
+            <div class="mock-pill"><span>🧠 Think Modu</span><span>1-10 Dk</span></div>
+            <div class="mock-pill"><span>🔍 Vaka Çözümü</span><span>Offline</span></div>
+            <div class="mock-pill"><span>⚡ Relax & Compete</span><span>80+ Oyun</span></div>
+          </div>
+          <div class="mock-cta">Vakayı İncele</div>
+        </div>
+
+        <!-- Ekran 2: Cilt & Saç Rehberi -->
+        <div class="phone-screen" data-screen="2" style="background: linear-gradient(160deg, #064e3b, #041f1a);">
+          <img class="real-shot" src="screens/skincare.png" alt="Cilt ve Saç Rehberi" onerror="this.remove()" />
+          <div class="mock-ui-header">
+            <div class="mock-icon">✨</div>
+            <h3>Cilt & Saç Rehberi</h3>
+            <p style="font-size:0.78rem; color:#6ee7b7; margin-top:4px;">Kişisel Bakım & Barkod Asistanı</p>
+          </div>
+          <div class="mock-pills">
+            <div class="mock-pill"><span>📷 Barkod Tarama</span><span>Anında Analiz</span></div>
+            <div class="mock-pill"><span>🌞 Sabah / Akşam</span><span>Rutin Takibi</span></div>
+            <div class="mock-pill"><span>🤖 AI Danışman</span><span>TR / EU / US</span></div>
+          </div>
+          <div class="mock-cta">Rutini Başlat</div>
+        </div>
+
+        <!-- Ekran 3: Quiz57 -->
+        <div class="phone-screen" data-screen="3" style="background: linear-gradient(160deg, #0c4a6e, #061826);">
+          <img class="real-shot" src="screens/quiz57.png" alt="Quiz57" onerror="this.remove()" />
+          <div class="mock-ui-header">
+            <div class="mock-icon">🏟️</div>
+            <h3>Quiz57</h3>
+            <p style="font-size:0.78rem; color:#7dd3fc; margin-top:4px;">İnteraktif Stadyum Rehberi</p>
+          </div>
+          <div class="mock-pills">
+            <div class="mock-pill"><span>🌍 Dünya Stadyumları</span><span>Kapasite</span></div>
+            <div class="mock-pill"><span>📍 Konum & Tarihçe</span><span>Galeri</span></div>
+            <div class="mock-pill"><span>📱 Native Android</span><span>Kotlin</span></div>
+          </div>
+          <div class="mock-cta">Stadyumları Keşfet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAĞ SÜTUN: KAYDIRDIKÇA DEĞİŞEN PROJE BÖLÜMLERİ -->
+    <div class="story-column">
+
+      <!-- DURAK 0: GİRİŞ -->
+      <section class="story-step in-view" id="intro"
+        data-step="0"
+        data-bg="#090910"
+        data-accent="#6366f1"
+        data-accent2="#a855f7"
+        data-glow="rgba(99, 102, 241, 0.28)">
+        <div class="step-card">
+          <span class="step-tag">Bağımsız Uygulama Stüdyosu</span>
+          <h1>Fikirden Mağazaya Akıllı Mobil Deneyimler.</h1>
+          <p>
+            Merhaba, ben <strong>Hüseyin Yener</strong>. Günlük hayatı kolaylaştıran yapay zeka destekli mobil uygulamalar ve kısa molalarda zihni çalıştıran çevrimdışı oyunlar geliştiriyorum. Aşağı kaydırarak projelerimi keşfedebilirsin.
+          </p>
+          <div class="btn-row">
+            <a href="#momio" class="btn btn-primary">Projeleri Keşfet ↓</a>
+            <a href="https://github.com/Hsyn-yener" target="_blank" class="btn btn-secondary">GitHub Profilim</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- DURAK 1: MOMIO -->
+      <section class="story-step" id="momio"
+        data-step="1"
+        data-bg="#0c0717"
+        data-accent="#a855f7"
+        data-accent2="#f59e0b"
+        data-glow="rgba(168, 85, 247, 0.30)">
+        <div class="step-card">
+          <span class="step-tag">Mobil Oyun • iOS & Android</span>
+          <h2>Momio: Dedektif & Bilişsel Mikro Oyunlar</h2>
+          <p>
+            İnternet bağlantısına ihtiyaç duymadan 1 ila 10 dakikalık kısa oturumlarda oynanabilen; <strong>Think, Relax, Discover ve Compete</strong> modlarıyla hem hafızayı hem de dedektiflik kurgularını bir araya getiren mobil oyun platformu.
+          </p>
+          <ul class="feature-list">
+            <li>%100 Çevrimdışı</li>
+            <li>Dedektiflik Vakaları</li>
+            <li>1-10 Dk Hızlı Oturum</li>
+            <li>Capacitor & Phaser.js</li>
+          </ul>
+          <div class="btn-row">
+            <a href="#" class="btn btn-primary"> App Store (Yakında)</a>
+            <a href="#" class="btn btn-secondary">▶ Google Play (Yakında)</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- DURAK 2: CİLT & SAÇ BAKIM REHBERİ -->
+      <section class="story-step" id="skincare"
+        data-step="2"
+        data-bg="#051311"
+        data-accent="#10b981"
+        data-accent2="#06b6d4"
+        data-glow="rgba(16, 185, 129, 0.28)">
+        <div class="step-card">
+          <span class="step-tag">Yaşam & Yapay Zeka • iOS & Android</span>
+          <h2>Kişisel Cilt & Saç Bakım Rehberi</h2>
+          <p>
+            Ürün barkodlarını tarayarak içerik analizi yapan, Türkiye, Avrupa ve ABD ürün kataloglarıyla uyumlu sabah-akşam bakım rutini oluşturan ve yapay zeka asistanıyla kişisel öneriler sunan mobil uygulama.
+          </p>
+          <ul class="feature-list">
+            <li>Barkod Okuyucu</li>
+            <li>AI Bakım Asistanı</li>
+            <li>TR / EU / US Kataloğu</li>
+            <li>React Native & Expo</li>
+          </ul>
+          <div class="btn-row">
+            <a href="#" class="btn btn-primary"> App Store (Yakında)</a>
+            <a href="#" class="btn btn-secondary">▶ Google Play (Yakında)</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- DURAK 3: QUIZ57 -->
+      <section class="story-step" id="quiz57"
+        data-step="3"
+        data-bg="#06101a"
+        data-accent="#0ea5e9"
+        data-accent2="#38bdf8"
+        data-glow="rgba(14, 165, 233, 0.28)">
+        <div class="step-card">
+          <span class="step-tag">Spor & Rehber • Android</span>
+          <h2>Quiz57: Stadyum Rehberi</h2>
+          <p>
+            Futbol tutkunları için tasarlanan, dünyanın ve Türkiye'nin ikonik stadyumlarını kapasite, mimari ve konum bilgileriyle görsel ızgara düzeninde sunan native Android uygulaması.
+          </p>
+          <ul class="feature-list">
+            <li>Görsel Izgara Arayüzü</li>
+            <li>Stadyum Detay Kartları</li>
+            <li>Kotlin & Android Studio</li>
+          </ul>
+          <div class="btn-row">
+            <a href="#" class="btn btn-primary">▶ Google Play (Yakında)</a>
+            <a href="https://github.com/Hsyn-yener" target="_blank" class="btn btn-secondary">Kaynak Kodlar</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 Hüseyin Yener (HsynStudio)</span>
+    <a href="privacy-policy.html">Gizlilik Politikası</a>
+    <a href="support.html">Destek & İletişim</a>
+    <a href="https://github.com/Hsyn-yener" target="_blank">GitHub</a>
+  </footer>
+
+  <script>
+    const ring1 = document.getElementById("ring1");
+    const ring2 = document.getElementById("ring2");
+    const ring3 = document.getElementById("ring3");
+    const phoneFrame = document.getElementById("phoneFrame");
+    const screens = document.querySelectorAll(".phone-screen");
+    const steps = document.querySelectorAll(".story-step");
+    const root = document.documentElement;
+
+    let currentScroll = window.scrollY;
+    let smoothScroll = window.scrollY;
+
+    // 1. Scroll ile arka plan halkalarını ve 3D telefonu yumuşakça döndür
+    function animateOnScroll() {
+      currentScroll = window.scrollY;
+      smoothScroll += (currentScroll - smoothScroll) * 0.1;
+
+      // Arka plandaki 3 halka farklı hız ve yönlerde döner
+      ring1.style.transform = `rotate(${smoothScroll * 0.08}deg)`;
+      ring2.style.transform = `rotate(${-smoothScroll * 0.05}deg)`;
+      ring3.style.transform = `rotate(${smoothScroll * 0.03}deg)`;
+
+      // Ortadaki 3D telefon scroll ilerledikçe sağa-sola ve hafif öne-arkaya yatar
+      const wave = Math.sin(smoothScroll * 0.004);
+      const tiltY = wave * 16;          // -16 ile +16 derece sağ/sol dönüş
+      const tiltX = Math.cos(smoothScroll * 0.003) * 6; // Hafif dikey eğim
+      const tiltZ = wave * -3;          // Hafif estetik yatıklık
+
+      phoneFrame.style.transform = `rotateY(${tiltY}deg) rotateX(${tiltX}deg) rotateZ(${tiltZ}deg)`;
+
+      requestAnimationFrame(animateOnScroll);
+    }
+    requestAnimationFrame(animateOnScroll);
+
+    // 2. Hangi proje ekranın ortasındaysa renk atmosferini ve telefon ekranını değiştir
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            steps.forEach((s) => s.classList.remove("in-view"));
+            entry.target.classList.add("in-view");
+
+            // Renk paletini güncelle
+            const { step, bg, accent, accent2, glow } = entry.target.dataset;
+            root.style.setProperty("--bg-color", bg);
+            root.style.setProperty("--accent", accent);
+            root.style.setProperty("--accent-2", accent2);
+            root.style.setProperty("--glow", glow);
+
+            // Telefon içindeki ekranı değiştir
+            screens.forEach((scr) => {
+              scr.classList.toggle("active", scr.dataset.screen === step);
+            });
+          }
+        });
+      },
+      { threshold: 0.55 }
+    );
+
+    steps.forEach((step) => observer.observe(step));
+  </script>
+</body>
+</html>
