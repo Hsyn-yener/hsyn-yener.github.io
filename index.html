@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HsynStudio | Mobil Oyun, Uygulama & Yazılım Projeleri</title>
- <link rel="icon" type="image/jpeg" href="avatar.jpg?v=2" />
+  <link rel="icon" href="avatar.jpg?v=3" />
+  <link rel="shortcut icon" href="avatar.jpg?v=3" />
+  <link rel="apple-touch-icon" href="avatar.jpg?v=3" />
   <style>
     :root {
       --bg-color: #090910;
@@ -707,6 +709,27 @@
   </footer>
 
   <script>
+    // Favicon uzantısını (.jpg / .jpeg / .png) otomatik doğrulayıp uygula
+    (function ensureFavicon() {
+      const candidates = ["avatar.jpg?v=3", "avatar.jpeg?v=3", "avatar.png?v=3"];
+      let idx = 0;
+
+      function tryNext() {
+        if (idx >= candidates.length) return;
+        const testImg = new Image();
+        const src = candidates[idx++];
+        testImg.onload = () => {
+          document.querySelectorAll("link[rel*='icon']").forEach((el) => {
+            el.href = src;
+          });
+        };
+        testImg.onerror = tryNext;
+        testImg.src = src;
+      }
+
+      tryNext();
+    })();
+
     const ring1 = document.getElementById("ring1");
     const ring2 = document.getElementById("ring2");
     const ring3 = document.getElementById("ring3");
