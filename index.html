@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HsynStudio | Mobil Oyun & Uygulama Stüdyosu</title>
+  <title>HsynStudio | Mobil Oyun, Uygulama & Yazılım Projeleri</title>
   <style>
     :root {
       --bg-color: #090910;
@@ -12,7 +12,7 @@
       --glow: rgba(99, 102, 241, 0.28);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --card-bg: rgba(17, 19, 31, 0.72);
+      --card-bg: rgba(17, 19, 31, 0.76);
       --border: rgba(255, 255, 255, 0.1);
     }
 
@@ -60,7 +60,6 @@
       filter: blur(40px);
     }
 
-    /* Scroll ile dönen geometrik halkalar */
     .geo-ring {
       position: absolute;
       top: 50%;
@@ -99,7 +98,6 @@
       border-color: rgba(255, 255, 255, 0.1);
     }
 
-    /* Halkaların üzerindeki küçük gezegen noktaları */
     .ring-dot {
       position: absolute;
       top: -6px;
@@ -126,7 +124,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(to bottom, rgba(9, 9, 16, 0.85), transparent);
+      background: linear-gradient(to bottom, rgba(9, 9, 16, 0.88), transparent);
       backdrop-filter: blur(8px);
     }
 
@@ -162,7 +160,7 @@
     }
 
     /* =====================================================
-       3. ANA SAHNE DÜZENİ (SOLDA DÖNEN TELEFON, SAĞDA AKIŞ)
+       3. ANA SAHNE DÜZENİ
        ===================================================== */
     .showcase-wrapper {
       max-width: 1200px;
@@ -173,7 +171,6 @@
       gap: 40px;
     }
 
-    /* Sol Taraftaki Sabit (Sticky) 3D Telefon Alanı */
     .sticky-device-column {
       position: sticky;
       top: 0;
@@ -199,7 +196,6 @@
       will-change: transform;
     }
 
-    /* Telefon üst çentiği */
     .phone-notch {
       position: absolute;
       top: 10px;
@@ -212,11 +208,10 @@
       z-index: 20;
     }
 
-    /* Telefon içindeki ekranlar */
     .phone-screen {
       position: absolute;
       inset: 0;
-      padding: 48px 20px 24px;
+      padding: 46px 18px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -229,6 +224,7 @@
     .phone-screen.active {
       opacity: 1;
       transform: scale(1);
+      pointer-events: auto;
     }
 
     .phone-screen img.real-shot {
@@ -240,20 +236,19 @@
       z-index: 5;
     }
 
-    /* Gerçek ekran görüntüsü eklenene kadar görünecek şık arayüz önizlemeleri */
     .mock-ui-header {
       text-align: center;
     }
 
     .mock-icon {
-      width: 68px;
-      height: 68px;
-      border-radius: 20px;
-      margin: 0 auto 12px;
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      margin: 0 auto 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
+      font-size: 1.9rem;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
@@ -261,31 +256,49 @@
     .mock-pills {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .mock-pill {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 14px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      color: #f1f5f9;
+      text-decoration: none;
+    }
+
+    .mock-pill span:first-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    .mock-pill span:last-child {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      flex-shrink: 0;
     }
 
     .mock-cta {
       background: #fff;
       color: #090910;
       text-align: center;
-      padding: 12px;
+      padding: 11px;
       border-radius: 14px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      text-decoration: none;
+      display: block;
     }
 
-    /* Sağ Taraftaki Kaydırılabilir Hikaye Durakları */
+    /* Sağ Taraftaki Hikaye Durakları */
     .story-column {
       display: flex;
       flex-direction: column;
@@ -333,7 +346,7 @@
 
     .step-card h1,
     .step-card h2 {
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
       font-weight: 800;
       line-height: 1.2;
       margin-bottom: 14px;
@@ -343,7 +356,7 @@
       color: var(--muted);
       font-size: 1rem;
       line-height: 1.65;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .feature-list {
@@ -361,6 +374,63 @@
       padding: 6px 12px;
       border-radius: 10px;
       color: #e2e8f0;
+    }
+
+    /* GitHub Repo Kartları Izgarası */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .repo-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .repo-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .repo-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .repo-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .repo-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: #38bdf8;
+      font-weight: 600;
     }
 
     .btn-row {
@@ -397,7 +467,6 @@
       transform: translateY(-2px);
     }
 
-    /* Alt Bilgi */
     footer {
       border-top: 1px solid var(--border);
       padding: 32px 24px;
@@ -420,7 +489,6 @@
       color: #fff;
     }
 
-    /* Mobil Uyum */
     @media (max-width: 860px) {
       .showcase-wrapper {
         grid-template-columns: 1fr;
@@ -434,6 +502,9 @@
       .story-step {
         min-height: 75vh;
         padding: 40px 0;
+      }
+      .repo-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -454,7 +525,7 @@
     <nav>
       <a href="#momio">Momio</a>
       <a href="#skincare">Bakım Rehberi</a>
-      <a href="#quiz57">Quiz57</a>
+      <a href="#github">GitHub Projeleri</a>
       <a href="support.html">İletişim</a>
     </nav>
   </header>
@@ -471,19 +542,18 @@
           <div class="mock-ui-header">
             <div class="mock-icon">🚀</div>
             <h3>HsynStudio</h3>
-            <p style="font-size:0.78rem; color:#a5b4fc; margin-top:4px;">Mobil Oyun & Akıllı Uygulamalar</p>
+            <p style="font-size:0.78rem; color:#a5b4fc; margin-top:4px;">Mobil Uygulamalar & Açık Kaynak</p>
           </div>
           <div class="mock-pills">
-            <div class="mock-pill"><span>🕵️ Momio</span><span>Oyun</span></div>
-            <div class="mock-pill"><span>✨ Cilt & Saç Rehberi</span><span>AI</span></div>
-            <div class="mock-pill"><span>🏟️ Quiz57</span><span>Spor</span></div>
+            <div class="mock-pill"><span>🕵️ Momio</span><span>Mobil Oyun</span></div>
+            <div class="mock-pill"><span>✨ Cilt & Saç Rehberi</span><span>AI App</span></div>
+            <div class="mock-pill"><span>💻 GitHub Portföy</span><span>@Hsyn-yener</span></div>
           </div>
-          <div class="mock-cta">Aşağı Kaydır ↓</div>
+          <a href="#momio" class="mock-cta">Aşağı Kaydır ↓</a>
         </div>
 
         <!-- Ekran 1: Momio -->
         <div class="phone-screen" data-screen="1" style="background: linear-gradient(160deg, #2e1065, #0f0720);">
-          <!-- Gerçek ekran görüntüsü atarsan (screens/momio.png) otomatik bunu gösterir -->
           <img class="real-shot" src="screens/momio.png" alt="Momio" onerror="this.remove()" />
           <div class="mock-ui-header">
             <div class="mock-icon">🕵️</div>
@@ -514,20 +584,17 @@
           <div class="mock-cta">Rutini Başlat</div>
         </div>
 
-        <!-- Ekran 3: Quiz57 -->
-        <div class="phone-screen" data-screen="3" style="background: linear-gradient(160deg, #0c4a6e, #061826);">
-          <img class="real-shot" src="screens/quiz57.png" alt="Quiz57" onerror="this.remove()" />
+        <!-- Ekran 3: GitHub Canlı Repo Vitrini -->
+        <div class="phone-screen" data-screen="3" style="background: linear-gradient(160deg, #0d1117, #06090f);">
           <div class="mock-ui-header">
-            <div class="mock-icon">🏟️</div>
-            <h3>Quiz57</h3>
-            <p style="font-size:0.78rem; color:#7dd3fc; margin-top:4px;">İnteraktif Stadyum Rehberi</p>
+            <div class="mock-icon" style="background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35);">🐙</div>
+            <h3>@Hsyn-yener</h3>
+            <p id="phoneRepoStatus" style="font-size:0.76rem; color:#38bdf8; margin-top:4px;">GitHub Açık Kaynak Depoları</p>
           </div>
-          <div class="mock-pills">
-            <div class="mock-pill"><span>🌍 Dünya Stadyumları</span><span>Kapasite</span></div>
-            <div class="mock-pill"><span>📍 Konum & Tarihçe</span><span>Galeri</span></div>
-            <div class="mock-pill"><span>📱 Native Android</span><span>Kotlin</span></div>
+          <div class="mock-pills" id="phoneRepoList">
+            <!-- JavaScript burayı GitHub API ile otomatik doldurur -->
           </div>
-          <div class="mock-cta">Stadyumları Keşfet</div>
+          <a href="https://github.com/Hsyn-yener?tab=repositories" target="_blank" class="mock-cta">GitHub'da Aç ↗</a>
         </div>
       </div>
     </div>
@@ -546,7 +613,7 @@
           <span class="step-tag">Bağımsız Uygulama Stüdyosu</span>
           <h1>Fikirden Mağazaya Akıllı Mobil Deneyimler.</h1>
           <p>
-            Merhaba, ben <strong>Hüseyin Yener</strong>. Günlük hayatı kolaylaştıran yapay zeka destekli mobil uygulamalar ve kısa molalarda zihni çalıştıran çevrimdışı oyunlar geliştiriyorum. Aşağı kaydırarak projelerimi keşfedebilirsin.
+            Merhaba, ben <strong>Hüseyin Yener</strong>. Günlük hayatı kolaylaştıran yapay zeka destekli mobil uygulamalar, çevrimdışı zeka oyunları ve açık kaynak yazılım projeleri geliştiriyorum. Aşağı kaydırarak çalışmalarımı inceleyebilirsin.
           </p>
           <div class="btn-row">
             <a href="#momio" class="btn btn-primary">Projeleri Keşfet ↓</a>
@@ -607,27 +674,26 @@
         </div>
       </section>
 
-      <!-- DURAK 3: QUIZ57 -->
-      <section class="story-step" id="quiz57"
+      <!-- DURAK 3: GITHUB AÇIK KAYNAK PROJELERİM -->
+      <section class="story-step" id="github"
         data-step="3"
-        data-bg="#06101a"
-        data-accent="#0ea5e9"
-        data-accent2="#38bdf8"
-        data-glow="rgba(14, 165, 233, 0.28)">
+        data-bg="#060d18"
+        data-accent="#38bdf8"
+        data-accent2="#818cf8"
+        data-glow="rgba(56, 189, 248, 0.26)">
         <div class="step-card">
-          <span class="step-tag">Spor & Rehber • Android</span>
-          <h2>Quiz57: Stadyum Rehberi</h2>
+          <span class="step-tag">Açık Kaynak & Mühendislik • GitHub</span>
+          <h2>GitHub Projelerim</h2>
           <p>
-            Futbol tutkunları için tasarlanan, dünyanın ve Türkiye'nin ikonik stadyumlarını kapasite, mimari ve konum bilgileriyle görsel ızgara düzeninde sunan native Android uygulaması.
+            Yapay zeka sistemleri (RAG), mobil uygulamalar ve backend mimarileri üzerine geliştirdiğim açık kaynak depolarım doğrudan <strong>github.com/Hsyn-yener</strong> üzerinden senkronize edilir.
           </p>
-          <ul class="feature-list">
-            <li>Görsel Izgara Arayüzü</li>
-            <li>Stadyum Detay Kartları</li>
-            <li>Kotlin & Android Studio</li>
-          </ul>
+
+          <!-- GitHub Repolarının Dinamik Listelendiği Alan -->
+          <div class="repo-grid" id="cardRepoGrid"></div>
+
           <div class="btn-row">
-            <a href="#" class="btn btn-primary">▶ Google Play (Yakında)</a>
-            <a href="https://github.com/Hsyn-yener" target="_blank" class="btn btn-secondary">Kaynak Kodlar</a>
+            <a href="https://github.com/Hsyn-yener?tab=repositories" target="_blank" class="btn btn-primary">Tüm Repoları Gör ↗</a>
+            <a href="https://github.com/Hsyn-yener" target="_blank" class="btn btn-secondary">@Hsyn-yener</a>
           </div>
         </div>
       </section>
@@ -659,16 +725,14 @@
       currentScroll = window.scrollY;
       smoothScroll += (currentScroll - smoothScroll) * 0.1;
 
-      // Arka plandaki 3 halka farklı hız ve yönlerde döner
       ring1.style.transform = `rotate(${smoothScroll * 0.08}deg)`;
       ring2.style.transform = `rotate(${-smoothScroll * 0.05}deg)`;
       ring3.style.transform = `rotate(${smoothScroll * 0.03}deg)`;
 
-      // Ortadaki 3D telefon scroll ilerledikçe sağa-sola ve hafif öne-arkaya yatar
       const wave = Math.sin(smoothScroll * 0.004);
-      const tiltY = wave * 16;          // -16 ile +16 derece sağ/sol dönüş
-      const tiltX = Math.cos(smoothScroll * 0.003) * 6; // Hafif dikey eğim
-      const tiltZ = wave * -3;          // Hafif estetik yatıklık
+      const tiltY = wave * 16;
+      const tiltX = Math.cos(smoothScroll * 0.003) * 6;
+      const tiltZ = wave * -3;
 
       phoneFrame.style.transform = `rotateY(${tiltY}deg) rotateX(${tiltX}deg) rotateZ(${tiltZ}deg)`;
 
@@ -676,7 +740,7 @@
     }
     requestAnimationFrame(animateOnScroll);
 
-    // 2. Hangi proje ekranın ortasındaysa renk atmosferini ve telefon ekranını değiştir
+    // 2. Aktif bölüme göre tema rengini ve telefon ekranını değiştir
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -684,14 +748,12 @@
             steps.forEach((s) => s.classList.remove("in-view"));
             entry.target.classList.add("in-view");
 
-            // Renk paletini güncelle
             const { step, bg, accent, accent2, glow } = entry.target.dataset;
             root.style.setProperty("--bg-color", bg);
             root.style.setProperty("--accent", accent);
             root.style.setProperty("--accent-2", accent2);
             root.style.setProperty("--glow", glow);
 
-            // Telefon içindeki ekranı değiştir
             screens.forEach((scr) => {
               scr.classList.toggle("active", scr.dataset.screen === step);
             });
@@ -702,6 +764,85 @@
     );
 
     steps.forEach((step) => observer.observe(step));
+
+    // 3. GitHub Repolarını Otomatik Çek (Yedek Proje Listesi Dahil)
+    const FALLBACK_REPOS = [
+      {
+        name: "airgapped-maintenance-rag",
+        description: "Tamamen çevrimdışı çalışan teknik bakım ve doküman analiz asistanı (FastAPI, pgvector, Ollama).",
+        language: "Python",
+        html_url: "https://github.com/Hsyn-yener"
+      },
+      {
+        name: "care-coach-ai",
+        description: "Barkod tarama ve yapay zeka destekli kişiselleştirilmiş cilt & saç bakım mobil uygulaması.",
+        language: "TypeScript",
+        html_url: "https://github.com/Hsyn-yener"
+      },
+      {
+        name: "momio-app",
+        description: "İnternetsiz oynanabilen dedektiflik ve bilişsel mikro oyun koleksiyonu.",
+        language: "Angular / TS",
+        html_url: "https://github.com/Hsyn-yener"
+      },
+      {
+        name: "agent-assist-platform",
+        description: "Kurumsal çağrı ve destek ekipleri için gerçek zamanlı yapay zeka yanıt öneri mimarisi.",
+        language: "Python / .NET",
+        html_url: "https://github.com/Hsyn-yener"
+      }
+    ];
+
+    function renderGitHubRepos(repos) {
+      const phoneList = document.getElementById("phoneRepoList");
+      const cardGrid = document.getElementById("cardRepoGrid");
+
+      // Sol telefondaki 3 satırlık kompakt liste
+      phoneList.innerHTML = repos.slice(0, 3).map(repo => `
+        <a class="mock-pill" href="${repo.html_url}" target="_blank">
+          <span>📁 ${repo.name}</span>
+          <span>${repo.language || "Code"}</span>
+        </a>
+      `).join("");
+
+      // Sağ karttaki 4'lü detaylı ızgara
+      cardGrid.innerHTML = repos.slice(0, 4).map(repo => `
+        <a class="repo-item" href="${repo.html_url}" target="_blank">
+          <div>
+            <div class="repo-title">
+              <span>📁 ${repo.name}</span>
+              <span>↗</span>
+            </div>
+            <p class="repo-desc" style="margin-top:6px; margin-bottom:0;">
+              ${repo.description || "GitHub üzerinde geliştirilen açık kaynak yazılım projesi."}
+            </p>
+          </div>
+          <div class="repo-meta">
+            <span>● ${repo.language || "Yazılım"}</span>
+            <span>${repo.stargazers_count ? "★ " + repo.stargazers_count : "Repo"}</span>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    async function loadGitHubRepos() {
+      renderGitHubRepos(FALLBACK_REPOS);
+      try {
+        const res = await fetch("https://api.github.com/users/Hsyn-yener/repos?sort=updated&per_page=8");
+        if (!res.ok) return;
+        const data = await res.json();
+        // Portföy sitesinin kendi deposunu hariç tutup gerçek projeleri öne al
+        const realRepos = data.filter(r => !r.fork && r.name.toLowerCase() !== "hsyn-yener.github.io");
+        if (realRepos.length > 0) {
+          renderGitHubRepos(realRepos);
+          document.getElementById("phoneRepoStatus").textContent = `${realRepos.length} Açık Kaynak Proje`;
+        }
+      } catch (err) {
+        // Ağ hatası olursa yedek listeyi göstermeye devam eder
+      }
+    }
+
+    loadGitHubRepos();
   </script>
 </body>
 </html>
